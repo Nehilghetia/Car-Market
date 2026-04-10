@@ -10,7 +10,9 @@ import { useSearchParams, useRouter } from "next/navigation"
 import { createClient } from "@/lib/supabase"
 import { cn } from "@/lib/utils"
 
-export default function CarListing() {
+import { Suspense } from "react"
+
+function CarListingContent() {
     const searchParams = useSearchParams()
     const router = useRouter()
     const supabase = createClient()
@@ -291,5 +293,17 @@ export default function CarListing() {
                 </main>
             </div>
         </div>
+    )
+}
+
+export default function CarListing() {
+    return (
+        <Suspense fallback={
+            <div className="h-screen flex items-center justify-center bg-background">
+                <Loader2 className="h-12 w-12 text-primary animate-spin" />
+            </div>
+        }>
+            <CarListingContent />
+        </Suspense>
     )
 }
